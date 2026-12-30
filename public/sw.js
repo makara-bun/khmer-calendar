@@ -1,10 +1,12 @@
 // Offline cache: network first for pages, cache first for everything else.
-const CACHE = 'tear-calendar-v1'
+const PREFIX = 'tear-calendar-'
+const CACHE = `${PREFIX}v1`
 
 self.addEventListener('install', () => self.skipWaiting())
 self.addEventListener('activate', (event) => {
   event.waitUntil(
-    caches.keys().then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()),
+    // Other sites on the same github.io address share this storage: only clear our own old caches.
+    caches.keys().then((keys) => Promise.all(keys.filter((k) => k.startsWith(PREFIX) && k !== CACHE).map((k) => caches.delete(k)))).then(() => self.clients.claim()),
   )
 })
 
@@ -19,7 +21,7 @@ self.addEventListener('fetch', (event) => {
           caches.open(CACHE).then((c) => c.put(req, copy))
           return res
         })
-        .catch(() => caches.match(req).then((r) => r || caches.match('/'))),
+        .catch(() => caches.match(req).then((r) => r || caches.match('./'))),
     )
     return
   }

@@ -9,6 +9,10 @@ pnpm test
 pnpm build      # static site in dist/
 ```
 
+## Hosting on GitHub Pages
+
+`.github/workflows/deploy.yml` tests, builds and publishes the site on every push to `main` or `master`. In the GitHub repo, set **Settings → Pages → Source** to **GitHub Actions** once. The build uses relative paths, so it works under any repo name or on its own domain.
+
 ## Using it
 
 - **Tear:** drag the page down (or down and sideways). The paper holds for a moment, then rips along the perforation. You can also click the folded corner, press **→** or Space, or tap **ហែក**.

@@ -90,6 +90,11 @@ import type { Holiday } from '../lib/holidays'
 import { sceneFor } from '../art/scenes'
 import { moon } from '../art/draw'
 
+/** Moul's digits are 0.78em wide, except ២, ៣ and ៧. */
+const WIDE_DIGITS: Record<string, number> = { 2: 1.03, 3: 0.9, 7: 0.9 }
+/** Widest the numeral may run in the 200-unit artwork, leaving room for its paper outline. */
+const NUMERAL_MAX_WIDTH = 194
+
 export default defineComponent({
   name: 'DayPage',
   components: { MiniMonth },
@@ -112,7 +117,8 @@ export default defineComponent({
       return kmNum(this.info.d)
     },
     numeralSize(): number {
-      return this.info.d >= 10 ? 116 : 150
+      const ems = [...String(this.info.d)].reduce((sum, c) => sum + (WIDE_DIGITS[c] ?? 0.78), 0)
+      return Math.min(this.info.d >= 10 ? 116 : 150, NUMERAL_MAX_WIDTH / ems)
     },
     numeralY(): number {
       return this.info.d >= 10 ? 206 : 214

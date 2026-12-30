@@ -38,3 +38,4 @@ pnpm build      # static site in dist/
 **Holidays.** The lunar holidays (Visak Bochea, Royal Ploughing, Pchum Ben, Water Festival, Meak Bochea) are calculated, and the tests check them against the official dates for 2024 to 2027. Khmer New Year uses the official dates where they're known (2023 to 2027) and an estimate of the Songkran time for other years. The fixed holidays follow the 2026 and 2027 sub-decrees. If the government changes the list, edit `holidaysOfYear` in `src/lib/holidays.ts`.
 
 **Proverbs.** The proverbs at the foot of each page are in `PROVERBS` in `src/lib/khmer.ts`. Check the Khmer wording and add more.
+# khmer-calendar

@@ -1,0 +1,99 @@
+:root {
+  /* print inks */
+  --paper: #f5f4ee;
+  --paper-edge: #dcd8ce;
+  --ink: #1d1b19;
+  --ink-soft: #5d5853;
+  --red: #c8281d;
+  --blue: #1f3b8f;
+  --gold: #b48a35;
+  /* room */
+  --wall: #d7d2c7;
+  --wall-light: #e6e2d9;
+  --wall-shade: #bdb6a8;
+  --board: #b3241b;
+  --board-dark: #8a1a13;
+  --on-wall: #3b3631;
+
+  --km-display: 'Moul', serif;
+  --km-text: 'Battambang', system-ui, sans-serif;
+  --latin: 'Oswald', 'Arial Narrow', sans-serif;
+
+  color-scheme: light dark;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --wall: #24211f;
+    --wall-light: #34302c;
+    --wall-shade: #161413;
+    --on-wall: #d8d1c5;
+    --paper-edge: #b9b4a9;
+  }
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  margin: 0;
+  min-height: 100%;
+}
+
+body {
+  font-family: var(--km-text);
+  color: var(--on-wall);
+  background:
+    radial-gradient(120% 80% at 30% 0%, var(--wall-light), transparent 60%),
+    radial-gradient(90% 70% at 90% 100%, var(--wall-shade), transparent 70%),
+    var(--wall);
+  min-height: 100dvh;
+  overflow-x: hidden;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* fine plaster grain */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.35;
+  mix-blend-mode: multiply;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .5 0 0 0 0 .45 0 0 0 0 .4 0 0 0 .35 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+button,
+input,
+textarea {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--blue);
+  outline-offset: 2px;
+}
+
+/* ── artwork colours ─────────────────────────────────────────────── */
+.art-svg .si { stroke: var(--ink); fill: none; }
+.art-svg .sr { stroke: var(--red); fill: none; }
+.art-svg .sp { stroke: var(--paper); fill: none; }
+.art-svg .sg { stroke: var(--gold); fill: none; }
+.art-svg .sb { stroke: var(--blue); fill: none; }
+.art-svg .i { fill: var(--ink); }
+.art-svg .r { fill: var(--red); }
+.art-svg .p { fill: var(--paper); }
+.art-svg .g { fill: var(--gold); }
+.art-svg .b { fill: var(--blue); }
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
